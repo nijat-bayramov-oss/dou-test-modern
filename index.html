@@ -322,24 +322,7 @@
       color: #103653 !important;
       border-right: 1px solid #D5EAF2;
     }
-    #screen-register > div > div:first-child::after {
-      content: '✓  ✓  ✓';
-      order: -1;
-      display: grid;
-      place-items: center;
-      width: 148px;
-      height: 148px;
-      margin: 0 auto 28px;
-      border: 1px solid rgba(8, 127, 168, .12);
-      border-radius: 34px;
-      background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(220,245,250,.9));
-      box-shadow: 14px 18px 30px rgba(8, 127, 168, .12);
-      color: #087FA8;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 8px;
-      transform: rotate(-4deg);
-    }
+    .registration-art { width: min(100%, 210px); height: 160px; margin: 0 auto 24px; filter: drop-shadow(0 12px 18px rgba(8, 73, 111, .14)); }
     #screen-register > div > div:first-child h2 {
       color: #103653 !important;
       font-size: clamp(1.35rem, 2vw, 1.65rem) !important;
@@ -387,6 +370,7 @@
     .answer-option:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(18, 184, 197, .20); }
     #progress-bar-fill { background: linear-gradient(90deg, #087FA8, #12B8C5); }
     #timer-box { border-color: #BCE9EE; background: #E8F8FA; color: #075E7D; }
+    #screen-teacher.hidden { display: none !important; }
     #screen-teacher {
       display: grid;
       grid-template-columns: 224px minmax(0, 1fr);
@@ -433,7 +417,7 @@
       main { padding-left: 14px !important; padding-right: 14px !important; }
       #screen-register > div { grid-template-columns: minmax(0, 1fr); }
       #screen-register > div > div:first-child { grid-column: 1; grid-row: 1; min-height: 0; padding: 26px 22px !important; }
-      #screen-register > div > div:first-child::after { width: 88px; height: 88px; margin-bottom: 18px; border-radius: 24px; font-size: 19px; }
+      .registration-art { width: 132px; height: 100px; margin-bottom: 16px; }
       #screen-register > div > div:last-child { grid-column: 1; grid-row: 2; padding: 22px !important; }
       #screen-teacher { grid-template-columns: minmax(0, 1fr); }
       #screen-teacher > div:first-child { grid-column: 1; grid-row: 1; flex-direction: row; flex-wrap: wrap; min-height: 0; }
@@ -686,6 +670,29 @@
     <section id="screen-register" class="fade-in max-w-5xl mx-auto">
       <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
         <div class="bg-gradient-to-r from-prosecutor-navy via-prosecutor-blue to-prosecutor-navy px-6 sm:px-10 py-7 text-white relative overflow-hidden">
+          <div class="registration-art" aria-hidden="true">
+            <svg viewBox="0 0 240 180" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="folder-front" x1="20" y1="98" x2="102" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#12B8C5"/><stop offset="1" stop-color="#087FA8"/></linearGradient>
+                <linearGradient id="folder-back" x1="6" y1="62" x2="75" y2="149" gradientUnits="userSpaceOnUse"><stop stop-color="#087FA8"/><stop offset="1" stop-color="#103653"/></linearGradient>
+              </defs>
+              <path d="M13 88h71l12 13h38v61H13V88Z" fill="url(#folder-back)"/>
+              <path d="M25 105h76l12 13h29v48H25v-61Z" fill="url(#folder-front)"/>
+              <path d="M37 99h40l8 8H37v-8Z" fill="#8DE2E6"/>
+              <rect x="91" y="13" width="121" height="145" rx="14" fill="#fff" stroke="#C8E3EF" stroke-width="2"/>
+              <rect x="108" y="29" width="51" height="8" rx="4" fill="#DCEEF6"/>
+              <rect x="108" y="49" width="88" height="4" rx="2" fill="#DCEEF6"/>
+              <rect x="108" y="59" width="76" height="4" rx="2" fill="#DCEEF6"/>
+              <rect x="108" y="76" width="13" height="13" rx="4" fill="#D7F4F0"/>
+              <path d="m111 82 3 3 5-6" stroke="#16A783" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="128" y="79" width="65" height="4" rx="2" fill="#B8DCEB"/>
+              <rect x="108" y="99" width="13" height="13" rx="4" fill="#D7F4F0"/>
+              <path d="m111 105 3 3 5-6" stroke="#16A783" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="128" y="102" width="57" height="4" rx="2" fill="#B8DCEB"/>
+              <rect x="108" y="122" width="13" height="13" rx="4" fill="#E8F2F8"/>
+              <rect x="128" y="125" width="69" height="4" rx="2" fill="#B8DCEB"/>
+            </svg>
+          </div>
           <div class="relative z-10">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-prosecutor-gold/20 border border-prosecutor-gold/50 text-prosecutor-gold text-xs font-semibold uppercase tracking-wider mb-3">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
